@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmet Furkan Bardak | Bilgisayar Mühendisliği Öğrencisi</title>
+<meta name="description" content="Ahmet Furkan Bardak: Adıyaman Üniversitesi Bilgisayar Mühendisliği öğrencisi. Yazılım, siber güvenlik ve sağlık teknolojileri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A; --surface:#141414; --line:#2E2E2E;
+  --silver:#C9CCD1; --silver-hi:#F0F1F3; --muted:#9A9DA3;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Segoe UI",system-ui,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--silver);font-family:var(--sans);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--silver-hi);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--silver-hi);outline-offset:3px}
+.wrap{width:min(1040px,100% - 2.5rem);margin-inline:auto}
+
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 2rem;padding-block:1.25rem}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--silver-hi);text-decoration:none}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;padding-bottom:2px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--silver-hi)}
+nav a[aria-current="page"]{color:var(--silver-hi);border-bottom-color:var(--silver)}
+
+main{flex:1}
+.view{padding-block:clamp(3rem,8vw,5.5rem)}
+.hero{padding-block:clamp(4rem,12vw,8rem)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.05;letter-spacing:-.01em;margin:0 0 1rem;
+  background:linear-gradient(180deg,#FFFFFF 0%,#C9CCD1 55%,#8E9197 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-family:var(--serif);font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--silver);margin:0 0 1.5rem}
+.hero .lead{max-width:58ch;color:var(--muted);margin:0 0 2.25rem;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;padding:.75rem 1.6rem;border:1px solid var(--silver);color:var(--silver-hi);text-decoration:none;font:inherit;font-weight:500;border-radius:2px;background:transparent;cursor:pointer}
+.btn.solid{background:var(--silver);color:#0A0A0A}
+.btn.solid:hover{background:var(--silver-hi);color:#0A0A0A}
+.btn:hover{border-color:#fff}
+
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.5vw,2.2rem);color:var(--silver-hi);margin:0 0 .75rem}
+h2::after{content:"";display:block;width:56px;height:2px;background:var(--silver);margin-top:.75rem}
+.section-body{margin-top:2rem}
+.prose{max-width:68ch}
+.prose p{margin:0 0 1.1rem}
+
+.cols{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:1.5rem}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--silver-hi);margin:0 0 .5rem}
+.card p{margin:0;color:var(--muted)}
+.card .meta{margin-top:1rem;font-size:.95rem}
+.card ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.card li{margin:.2rem 0}
+.home-links{margin-top:3rem}
+
+.split{display:grid;gap:2.5rem;grid-template-columns:1fr}
+@media (min-width:860px){.split{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.field{display:grid;gap:.4rem;margin-bottom:1.1rem}
+.field label{font-weight:500;color:var(--silver-hi);font-size:.95rem}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--silver-hi);background:#0F0F0F;border:1px solid #444;border-radius:2px;padding:.7rem .85rem}
+.field textarea{min-height:9rem;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--silver);outline-offset:1px;border-color:var(--silver)}
+.note{color:var(--muted);font-size:.92rem;margin:.9rem 0 0}
+#sent{margin-top:1rem;padding:1rem 1.25rem;border:1px solid var(--silver);border-radius:2px;background:var(--surface)}
+#sent p{margin:0 0 .75rem}
+
+footer{border-top:1px solid var(--line);padding-block:2rem 2.5rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#anasayfa">Ahmet Furkan Bardak</a>
+    <nav aria-label="Ana menü">
+      <a href="#anasayfa">Ana Sayfa</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#yetenekler">Yetenekler</a>
+      <a href="#deneyim">Deneyim</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="view hero" id="v-anasayfa">
+    <h1>Ahmet Furkan Bardak</h1>
+    <p class="role">Bilgisayar Mühendisliği Öğrencisi</p>
+    <p class="lead">Adıyaman Üniversitesi. Yazılım geliştirme, siber güvenlik ve tasarım teknolojileri üzerine çalışıyorum.</p>
+    <div class="btns">
+      <a class="btn solid" href="#iletisim">Mesaj bırak</a>
+      <a class="btn" href="#projeler">Projelerimi gör</a>
+    </div>
+  </div>
+
+  <section class="view" id="v-hakkimda" hidden>
+    <h2>Hakkımda</h2>
+    <div class="section-body prose">
+      <p>Merhaba, ben Furkan. Adıyaman Üniversitesi Bilgisayar Mühendisliği öğrencisiyim.</p>
+      <p>Yazılım geliştirme alanında Java, C++ ve C dilleriyle projeler üretiyorum. Özellikle siber güvenliğe olan ilgim doğrultusunda CTF (Capture The Flag) yarışmalarına katılarak problem çözme ve analitik düşünme becerilerimi sürekli geliştiriyorum.</p>
+      <p>Teknik gelişimimin yanı sıra topluluk çalışmalarına da aktif olarak katkı sağlıyorum. Adıyaman Üniversitesi’nde sosyal mühendislik ve farklı alanlarda toplulukların kurucu ekiplerinde yer alarak liderlik, organizasyon ve takım çalışması konularında deneyim kazandım. Ayrıca Kızılay bünyesinde gönüllü olarak sosyal sorumluluk projelerinde görev alıyorum.</p>
+      <p>Akademik çalışmalarımda derin öğrenme ve görüntü işleme tekniklerini kullanarak sağlık teknolojileri üzerine projeler geliştiriyorum. Bu kapsamda TÜBİTAK ölçüm yazılımları üzerinde çalışıyorum.</p>
+      <p>Teknolojiyi kullanarak fayda üreten projeler geliştirmek ve siber güvenlik alanında kendimi ileri seviyeye taşımak en büyük motivasyonum.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-yetenekler" hidden>
+    <h2>Yetenekler</h2>
+    <div class="section-body cols">
+      <div class="card"><h3>Programlama</h3><ul><li>Java</li><li>C++</li><li>C</li></ul></div>
+      <div class="card"><h3>Alanlar</h3><ul><li>Siber güvenlik ve CTF</li><li>Derin öğrenme</li><li>Görüntü işleme</li><li>Sağlık teknolojileri</li></ul></div>
+      <div class="card"><h3>Sosyal yetkinlikler</h3><ul><li>Liderlik</li><li>Organizasyon</li><li>Takım çalışması</li></ul></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-deneyim" hidden>
+    <h2>Deneyim</h2>
+    <div class="section-body cols">
+      <article class="card"><h3>Akademik çalışma</h3><p>Derin öğrenme ve görüntü işleme ile tasarım teknolojileri projeleri. TÜBİTAK ölçüm yazılımları üzerinde çalışma.</p></article>
+      <article class="card"><h3>Topluluk Yetkinliği</h3><p>Adıyaman Üniversitesi’nde Kızılay, Şiir Dinletisi, Sosyal Mühendislik,Yapay Zeka ve farklı alanlardaki toplulukların yönetim ekiplerinde aktif görev.</p></article>
+      <article class="card"><h3>Gönüllü Çalışmalar</h3><p>Genç Kızılay Topluluk Başkan Yardımcılığı GSB programları ve Sosyal sorumluluk projelerinde aktif görev.</p></article>
+      <article class="card"><h3>CTF yarışmaları</h3><p>Siber güvenlik problemleri üzerinde çalışarak analitik düşünme becerisini geliştirme.</p></article>
+    </div>
+  </section>
+
+  <section class="view" id="v-projeler" hidden>
+    <h2>Projeler</h2>
+    <div class="section-body cols">
+      <article class="card"><h3>6.Dönem Ünides</h3><p>Deprem Bölgesinde Yerel Sorunlara Mühendislik Yaklaşımı: Adıyaman Örneği</p><p class="meta"></a></p></article>
+      <article class="card"><h3>7.Dönem Ünides 2</h3><p>Genç Mühendisler Başkentte</p><p class="meta"></a></p></article>
+    </div>
+  </section>
+
+  <section class="view" id="v-iletisim" hidden>
+    <h2>İletişim</h2>
+    <div class="section-body split">
+      <div class="prose">
+        <p>Proje, staj ya da iş birliği için bana ulaşabilirsin. Sağdaki kutudan istek, talep, şikayet ve önerilerini de iletebilirsin.</p>
+        <p>
+          <a id="mail-link" href="mailto:furkanbrdk65@gmail.com">furkanbrdk65@gmail.com</a><br>
+          <a href="https://www.linkedin.com/in/ahmet-furkan-bardak-799183316/">Linkedin: https://www.linkedin.com/in/ahmet-furkan-bardak-799183316/</a>
+        </p>
+      </div>
+      <div>
+        <form id="msg-form" class="card">
+          <h3>Mesaj kutusu</h3>
+          <div class="field">
+            <label for="f-tur">Mesaj türü</label>
+            <select id="f-tur"><option>Öneri</option><option>İstek</option><option>Talep</option><option>Şikayet</option></select>
+          </div>
+          <div class="field">
+            <label for="f-ad">Adın (isteğe bağlı)</label>
+            <input id="f-ad" type="text" autocomplete="name" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="f-mesaj">Mesajın</label>
+            <textarea id="f-mesaj" required maxlength="2000"></textarea>
+          </div>
+          <button class="btn solid" type="submit">Mesajı gönder</button>
+          <p class="note">Gönder’e basınca e-posta uygulaman hazır bir mesajla açılır. Mesajı oradan göndermen gerekir.</p>
+          <div id="sent" hidden role="status">
+            <p>E-posta uygulaman açılmadıysa mesajını kopyalayıp <strong id="sent-mail"></strong> adresine gönderebilirsin.</p>
+            <button class="btn" type="button" id="copy">Mesajı kopyala</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Ahmet Furkan Bardak</div>
+</footer>
+
+<script>
+(function(){
+  var OWNER='Mail Adresi: furkanbrdk65@gmail.com'; /* kendi e-posta adresini buraya yaz */
+  var views=['anasayfa','hakkimda','yetenekler','deneyim','projeler','iletisim'];
+  var titles={anasayfa:'',hakkimda:'Hakkımda | ',yetenekler:'Yetenekler | ',deneyim:'Deneyim | ',projeler:'Projeler | ',iletisim:'İletişim | '};
+  function show(){
+    var h=(location.hash||'').slice(1);
+    if(views.indexOf(h)<0)h='anasayfa';
+    views.forEach(function(v){document.getElementById('v-'+v).hidden=(v!==h)});
+    var links=document.querySelectorAll('nav a');
+    for(var i=0;i<links.length;i++){
+      if(links[i].getAttribute('href')==='#'+h)links[i].setAttribute('aria-current','page');
+      else links[i].removeAttribute('aria-current');
+    }
+    document.title=titles[h]+'Ahmet Furkan Bardak';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+
+  var form=document.getElementById('msg-form'),sent=document.getElementById('sent'),text='';
+  document.getElementById('sent-mail').textContent=OWNER;
+  document.getElementById('mail-link').href='mailto:'+OWNER;
+  document.getElementById('mail-link').textContent=OWNER;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var tur=document.getElementById('f-tur').value,
+        ad=document.getElementById('f-ad').value.trim(),
+        msg=document.getElementById('f-mesaj').value.trim();
+    if(!msg)return;
+    var subject='Site mesajı: '+tur;
+    text='Konu: '+subject+'\nGönderen: '+(ad||'Belirtilmedi')+'\n\n'+msg;
+    var url='mailto:'+OWNER+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Gönderen: '+(ad||'Belirtilmedi')+'\n\n'+msg);
+    sent.hidden=false;
+    var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=this,t=document.createElement('textarea');
+    t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');b.textContent='Kopyalandı'}catch(err){b.textContent='Kopyalanamadı, elle seç'}
+    document.body.removeChild(t);
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
